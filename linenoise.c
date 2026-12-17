@@ -1291,7 +1291,10 @@ static void refreshSingleLine(struct linenoiseState *l, int flags) {
 
     if (flags & REFRESH_WRITE) {
         /* Move cursor to original position (using display column, not byte). */
-        snprintf(seq,sizeof(seq),"\r\x1b[%dC", (int)(poscol+pwidth));
+        if (poscol + pwidth > 0)
+    snprintf(seq, sizeof(seq), "\r\x1b[%dC", (int)(poscol + pwidth));
+else
+    snprintf(seq, sizeof(seq), "\r");
         abAppend(&ab,seq,strlen(seq));
     }
 
